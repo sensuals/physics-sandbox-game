@@ -1,3 +1,13 @@
+// TUMBLEWORKS — a 2D physics sandbox game built for the make.fun
+// "Make the best physics sandbox game" contest (best-physics-sandbox-game-20261129-0300).
+// The player builds structures from blocks, planks and joints, spawns balls, crates and
+// other parts, then watches gravity, collisions and joints do their work: towers topple,
+// bridges sag, contraptions roll and fly. Everything is plain static files under game/
+// (index.html plus its own ES modules, no libraries, no network), so it runs offline in a
+// desktop browser with mouse and keyboard. Run it with:
+//   MAKEFUN_OUTPUT_DIR=out node main.ts
+// then serve out/game/ with any static server, or serve the repo's game/ directly.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -49,6 +59,32 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+summarizeOutput(out);
+
+// ---- TUMBLEWORKS output summary: my own addition, not part of the kit starter ----
+
+/** Print a short summary of what main.ts handed in, so a local run shows the entry at a glance. */
+function summarizeOutput(outDir: string): void {
+  const countFiles = (dir: string): number => {
+    let total = 0;
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      total += e.isDirectory() ? countFiles(join(dir, e.name)) : 1;
+    }
+    return total;
+  };
+  const gameDir = join(outDir, 'game');
+  const shotsDir = join(outDir, 'screenshots');
+  const gameFiles = existsSync(gameDir) ? countFiles(gameDir) : 0;
+  const shots = existsSync(shotsDir)
+    ? readdirSync(shotsDir, { withFileTypes: true }).filter((e) => e.isFile() && !e.name.startsWith('.')).length
+    : 0;
+  const dossierPath = join(outDir, 'dossier.json');
+  const dossierBytes = existsSync(dossierPath) ? lstatSync(dossierPath).size : 0;
+  console.error(
+    `TUMBLEWORKS handed in: ${gameFiles} files in game/, ${shots} screenshots, dossier.json ${dossierBytes.toLocaleString('en-US')} bytes`,
+  );
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
