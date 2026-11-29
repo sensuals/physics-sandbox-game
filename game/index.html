@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMBLEWORKS — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="toolbar">
+    <div class="brand">TUMBLE<span>WORKS</span><em>physics sandbox</em></div>
+    <div class="tool-group" id="buildTools" role="toolbar" aria-label="Build tools">
+      <button data-tool="beam" title="Beam (1)">▬ Beam</button>
+      <button data-tool="box" title="Wood box (2)">▣ Box</button>
+      <button data-tool="ball" title="Ball (3)">● Ball</button>
+      <button data-tool="wheel" title="Wheel (4)">◉ Wheel</button>
+      <button data-tool="rope" title="Rope (5)">〰 Rope</button>
+      <button data-tool="spring" title="Spring (6)">∿ Spring</button>
+      <button data-tool="pin" title="Pin / anchor (7)">⚓ Pin</button>
+      <button data-tool="bomb" title="Bomb (8)">💣 Bomb</button>
+      <button data-tool="delete" title="Delete (9)">✕ Delete</button>
+      <button data-tool="drag" title="Grab and drag (0)">✋ Drag</button>
+    </div>
+    <div class="tool-group" id="simTools">
+      <button id="btnPause" title="Play / pause (Space)">⏸ Pause</button>
+      <button id="btnGravity" title="Toggle gravity (G)">🌍 Gravity: ON</button>
+      <button id="btnWind" title="Wind gust (W)">💨 Wind</button>
+      <button id="btnShake" title="Shake the world (X)">💥 Shake</button>
+      <button id="btnClear" title="Clear all parts (C)">🗑 Clear</button>
+    </div>
+  </header>
+  <div id="stage">
+    <div id="canvasWrap">
+      <canvas id="game" width="1280" height="720"></canvas>
+      <div id="banner"></div>
+      <div id="helpbar">Click to place · Drag parts to throw them · Wheel: rotate beam · Keys 1–0 tools · Space pause · R reset scene · G gravity · W wind · X shake</div>
+    </div>
+    <aside id="side">
+      <section id="scenes">
+        <h2>SCENES</h2>
+        <button data-scene="tower">🏰 Topple Tower</button>
+        <button data-scene="rover">🚙 Ramp Flight</button>
+        <button data-scene="bridge">🌉 Bridge Test</button>
+        <button data-scene="build">🏗 Build Yard</button>
+        <button data-scene="free">🧪 Free Play</button>
+      </section>
+      <section id="goals">
+        <h2>GOALS <span id="score">★ 0 · 0 pts</span></h2>
+        <div class="goal" id="goal-tower">
+          <b>1 · Topple the tower</b><span class="prog"><i style="width:0%"></i></span>
+          <small>Knock 8+ blocks off the tower. Bombs allowed.</small>
+        </div>
+        <div class="goal" id="goal-bridge">
+          <b>2 · Bridge the gap</b><span class="prog"><i style="width:0%"></i></span>
+          <small>Build a bridge and drive the rover across.</small>
+        </div>
+        <div class="goal" id="goal-pad">
+          <b>3 · Land on the sky pad</b><span class="prog"><i style="width:0%"></i></span>
+          <small>Launch the rover off the ramp onto the pad.</small>
+        </div>
+      </section>
+      <section id="stats">
+        <h2>WORKSHOP</h2>
+        <div id="statLine">parts 0 · joints 0 · 60 fps</div>
+        <div id="tip">Tip: pin a beam, hang a rope from it, then drop a ball on it.</div>
+      </section>
+    </aside>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
